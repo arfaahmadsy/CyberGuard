@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard - Password Security Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+           
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #3d2463 100%);
+            
+        }
+
+        nav {
+            background: rgba(45, 27, 78, 0.1);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #d8b4fe;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+		
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 100px 20px 50px;
+        }
+
+        .page.active {
+            display: block;
+        }
+		
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+           
+            background: rgba(20, 10, 40, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+           
+            border: 2px solid #a855f7;  
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+           
+            color: #d8b4fe;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            
+            color: #d8b4fe;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+
+       
+        .hero p {
+            color: #e9d5ff;
+        }
+
+       
+        .container > p {
+            color: #e9d5ff;
+        }
+
+       
+        .password-checker {
+            margin: 2rem 0;
+        }
+
+        input[type="password"], input[type="text"] {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+           
+            border-radius: 8px;
+            margin-bottom: 1rem;
+			background: #E6D6FF;
+			 color:#2D1B4E;
+        }
+
+        .strength-meter {
+            height: 10px;
+            background: #E6D6FF;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .strength-text {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+			 
+
+        }
+
+        .feedback {
+          
+            background: rgba(30, 20, 50, 0.6);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+		
+        .tip-card {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #3d2463 100% );
+             background: rgba(20, 10, 40, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+           margin-bottom: 1.5rem;
+            border: 2px solid #a855f7;  
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tip-card h3 {
+            margin-bottom: 0.5rem;
+			 color: #e9d5ff;
+        } 
+		.tip-card p {
+            margin-bottom: 0.5rem;
+			 color: #e9d5ff;
+        }
+
+        /* Quiz options */
+        .quiz-option {
+            
+            background: rgba(30, 20, 50, 0.6);
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            transition: all 0.3s;
+            color: #e9d5ff;
+        }
+
+        .quiz-option:hover {
+            border-color: #a855f7;
+			
+
+            background: rgba(40, 30, 60, 0.8);
+        }
+
+        .quiz-option.correct {
+            background:#4FF28F;
+             color:#4B0082;
+            border-color: #28a745;
+        }
+
+        .quiz-option.incorrect {
+            background:#FF6B6B;
+
+			color:#4B0082;
+            border-color: #dc3545;
+        }
+
+      
+        button {
+            background: linear-gradient(135deg,  #1a0b2e 0%, #2d1b4e 50%, #3d2463 100%);
+            color: #E9D5FF;
+background: rgba(20, 10, 40, 0.7);
+            backdrop-filter: blur(10px);
+            padding:  1rem 1.5rem;
+            border-radius: 15px;
+           
+            border: 2px solid #a855f7;  
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+
+        .tool-box {
+           
+            background: rgba(30, 20, 50, 0.6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            color: #e9d5ff;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .generated-password {
+            background:  #e9d5ff;
+			color :#2D1B4E;
+            padding: 1rem;
+            border: 2px solid  #a855f7;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .resource-link {
+            display: block;
+            
+            background: rgba(30, 20, 50, 0.6);
+            padding: 1rem;
+            margin: 1 rem 0;
+            border-left: 4px solid #a855f7;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #e9d5ff;
+            border-color: #a855f7;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .resource-link:hover {
+            background: rgba(40, 30, 60, 0.8);
+            padding-left: 1.5rem;
+            border-color: #a855f7;
+        }
+
+       
+        .resource-link strong {
+            color: #d8b4fe;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            
+            color: #e9d5ff;
+        }
+    </style>
+</head>
+<body>
+   
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('checker')">Password Checker</a></li>
+            <li><a href="#" onclick="showPage('tips')">Security Tips</a></li>
+            <li><a href="#" onclick="showPage('quiz')">Security Quiz</a></li>
+            <li><a href="#" onclick="showPage('tools')">Tools</a></li>
+            <li><a href="#" onclick="showPage('resources')">Resources</a></li>
+        </ul>
+    </nav>
+
+    
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                
+                <h1>Welcome to CyberGuard</h1>
+                <p style="font-size: 1.2rem;">Your Personal Password Security Hub</p>
+            </div>
+            <h2>Why Password Security Matters</h2>
+            <p>In today's digital world, your password is the first line of defense against cyber threats. A strong password can protect your personal information, financial data, and online identity from hackers and cybercriminals.</p>
+            
+            <h2>Did You Know?</h2>
+            <div class="tip-card">
+                <h3> 81% of data breaches are caused by weak passwords</h3>
+                <p>Most cyberattacks exploit weak or stolen passwords. Protecting yourself starts with creating strong, unique passwords for each account.</p>
+            </div>
+            
+            <h2>What You'll Find Here</h2>
+            <p>✓ Password strength checker<br>
+               ✓ Cybersecurity best practices<br>
+               ✓ Interactive security quiz<br>
+               ✓ Password generator tool<br>
+               ✓ Learning resources</p>
+        </div>
+    </div>
+
+  
+    <div id="checker" class="page">
+        <div class="container">
+            <h1>Password Strength Checker</h1>
+            <p>Test your password strength below. Don't worry - we don't store or send your password anywhere!</p>
+            
+            <div class="password-checker">
+                <input type="password" id="passwordInput" placeholder="Enter a password to test" oninput="checkPassword()">
+                <button onclick="togglePassword()">Show/Hide Password</button>
+                
+                <div class="strength-meter">
+                    <div id="strengthBar" class="strength-bar"></div>
+                </div>
+                <div id="strengthText" class="strength-text"></div>
+                
+                <div id="feedback" class="tip-card feedback">
+				
+                    <strong>Tips for a stronger password:</strong>
+                    <ul id="feedbackList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tips" class="page">
+        <div class="container">
+            <h1>Cybersecurity Best Practices</h1>
+            
+            <div class="tip-card">
+                <h3>Use Strong, Unique Passwords</h3>
+                <p>Create passwords with at least 12 characters, mixing uppercase, lowercase, numbers, and symbols. Never reuse passwords across sites.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h3>Enable Two-Factor Authentication (2FA)</h3>
+                <p>Add an extra layer of security by requiring a second form of verification, like a code sent to your phone.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h3>Beware of Phishing</h3>
+                <p>Never click suspicious links in emails. Always verify the sender and check URLs before entering credentials.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h3>Keep Software Updated</h3>
+                <p>Regular updates patch security vulnerabilities. Enable automatic updates when possible.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h3>Use a Password Manager</h3>
+                <p>Password managers securely store all your passwords and can generate strong ones for you.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz" class="page">
+        <div class="container">
+            <h1>Test Your Cybersecurity Knowledge</h1>
+            <p>Click on the correct answer for each question!</p>
+            
+            <div id="quizContainer"></div>
+            <button onclick="resetQuiz()" style="margin-top: 2rem;">Reset Quiz</button>
+        </div>
+    </div>
+
+    <div id="tools" class="page">
+        <div class="container">
+            <h1>Password Generator</h1>
+            <p>Generate a strong, random password instantly!</p>
+           <style>
+            input[type="checkbox"] { 
+                accent-color: #a855f7; 
+            }
+        </style>
+            <div class="tool-box">
+                <label>
+                    <input type="checkbox" id="includeUppercase" checked> Include Uppercase Letters
+                </label><br>
+                <label>
+                    <input type="checkbox" id="includeLowercase" checked> Include Lowercase Letters
+                </label><br>
+                <label>
+                    <input type="checkbox" id="includeNumbers" checked> Include Numbers
+                </label><br>
+                <label>
+                    <input type="checkbox" id="includeSymbols" checked> Include Symbols
+                </label><br><br>
+                
+                <label>Password Length: <span id="lengthValue">16</span></label><br>
+                
+                <input type="range" id="passwordLength" min="8" max="32" value="16" 
+       style="width: 100%; accent-color: #a855f7;" oninput="updateLength()">
+                <button onclick="generatePassword()" style="margin-top: 1rem;">Generate Password</button>
+                
+                <div id="generatedPassword" class="generated-password">Your password will appear here</div>
+                <button onclick="copyPassword()">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resources" class="page">
+        <div class="container">
+            <h1>Learning Resources</h1>
+            
+            <h2>Recommended Reading</h2>
+            <a href="https://www.netacad.com" target="_blank" class="resource-link">
+			 
+                <strong>Introduction to Cybersecurity</strong><br>
+                Learn the fundamentals of protecting your digital life
+            </a>
+            
+             <a href="https://it.ucsb.edu" target="_blank" class="resource-link">
+                <strong>Password Security Guide</strong><br>
+                Comprehensive guide to creating and managing passwords
+            </a>
+            
+             <a href="https://www.ibm.com" target="_blank" class="resource-link">
+                <strong>Common Cyber Threats</strong><br>
+                Understand the most common online security threats
+            </a>
+            
+            <h2>Key Terms</h2>
+            <div class="container">
+                <p><strong>Phishing:</strong> Fraudulent attempts to obtain sensitive information by disguising as trustworthy entities.</p>
+                <p><strong>Malware:</strong> Malicious software designed to harm or exploit devices and networks.</p>
+                <p><strong>Encryption:</strong> The process of converting information into a secure code to prevent unauthorized access.</p>
+                <p><strong>VPN:</strong> Virtual Private Network - creates a secure connection over the internet.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Arfa Ahmad | All rights reserved. </p>
+    </footer>
+
+    <script>
+       
+        function showPage(pageId) {   
+           
+            const pages = document.querySelectorAll('.page');
+           
+            pages.forEach(page => page.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            const feedbackList = document.getElementById('feedbackList');
+            
+            let strength = 0;
+            let feedback = [];
+            
+            if (password.length >= 8) {
+                strength += 20;
+            } else {
+                feedback.push('Use at least 8 characters (12+ recommended)');
+            }
+            
+            if (password.length >= 12) {
+                strength += 20;
+            }
+            
+            if (/[a-z]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('Add lowercase letters');
+            }
+           
+            if (/[A-Z]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('Add uppercase letters');
+            }
+
+            if (/[0-9]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('Add numbers');
+            }
+            
+            if (/[^a-zA-Z0-9]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('Add special characters (!@#$%^&*)');
+            }
+            
+            strengthBar.style.width = strength + '%';
+          
+            if (strength < 40) {
+                strengthBar.style.background = '#d9a8ff';
+                strengthText.textContent = 'Weak Password';
+                strengthText.style.color = '#d9a8ff ';
+            } else if (strength < 70) {
+                strengthBar.style.background = '#bb7bff';
+                strengthText.textContent = 'Moderate Password';
+                strengthText.style.color = '#bb7bff';
+            } else {
+                strengthBar.style.background = '#a855f7';
+                strengthText.textContent = 'Strong Password';
+                strengthText.style.color = '#a855f7';
+            }
+           
+            feedbackList.innerHTML = '';
+            feedback.forEach(tip => {
+                const listItem = document.createElement('li');
+                listItem.textContent = tip;
+                feedbackList.appendChild(listItem);
+            });
+            
+            if (feedback.length === 0) {
+                feedbackList.innerHTML = '<li>Great password!</li>';
+            }
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            } else {
+                passwordInput.type = 'password';
+            }
+        }
+
+        const quizQuestions = [
+            {
+                question: "What makes a password strong?",
+                options: ["Using your name", "At least 12 characters with mixed types", "Using 'password123'", "Your birthday"],
+                correct: 1
+            },
+            {
+                question: "What is phishing?",
+                options: ["A type of fish", "Fraudulent emails trying to steal information", "A password manager", "A firewall"],
+                correct: 1
+            },
+            {
+                question: "Should you use the same password for multiple accounts?",
+                options: ["Yes, it's easier to remember", "No, each account should have a unique password", "Only for unimportant accounts", "Yes, if it's strong"],
+                correct: 1
+            },
+            {
+                question: "What is two-factor authentication?",
+                options: ["Using two passwords", "An extra security layer beyond password", "A type of encryption", "A password manager feature"],
+                correct: 1
+            }
+        ];
+
+        function loadQuiz() {
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.innerHTML = '';
+            
+            quizQuestions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.innerHTML = `<h2>Question ${index + 1}: ${question.question}</h2>`;
+                
+                question.options.forEach((option, optionIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'quiz-option';
+                    optionDiv.textContent = option;
+                    optionDiv.onclick = () => checkAnswer(index, optionIndex, optionDiv);
+                    questionDiv.appendChild(optionDiv);
+                });
+                
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedOption, element) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            
+           
+            options.forEach(option => option.style.pointerEvents = 'none');
+            
+            
+            if (selectedOption === quizQuestions[questionIndex].correct) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+               
+                options[quizQuestions[questionIndex].correct].classList.add('correct');
+            }
+        }
+
+        function resetQuiz() {
+            loadQuiz();
+        }
+
+        function updateLength() {
+            const lengthValue = document.getElementById('passwordLength').value;
+            document.getElementById('lengthValue').textContent = lengthValue;
+        }
+
+        function generatePassword() {
+            const length = parseInt(document.getElementById('passwordLength').value);
+            const includeUpper = document.getElementById('includeUppercase').checked;
+            const includeLower = document.getElementById('includeLowercase').checked;
+            const includeNums = document.getElementById('includeNumbers').checked;
+            const includeSyms = document.getElementById('includeSymbols').checked;
+            
+            let characters = '';
+            if (includeUpper) characters += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (includeLower) characters += 'abcdefghijklmnopqrstuvwxyz';
+            if (includeNums) characters += '0123456789';
+            if (includeSyms) characters += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            if (characters === '') {
+                alert('Please select at least one character type!');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            
+            document.getElementById('generatedPassword').textContent = password;
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('generatedPassword').textContent;
+            if (password === 'Your password will appear here') {
+                alert('Generate a password first!');
+                return;
+            }
+            navigator.clipboard.writeText(password);
+            alert('Password copied to clipboard!');
+        }
+
+        loadQuiz();
+    </script>
+</body>
+</html>
